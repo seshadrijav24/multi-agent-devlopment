@@ -31,8 +31,7 @@
         (backend) (frontend)
 
 4) push code to GitHub
-        https://github.com/toolsknowledge/ws-app.git
-
+            https://github.com/seshadrijav24/multi-agent-devlopment.git
 5) install Docker Desktop
         https://www.docker.com/products/docker-desktop/
 
@@ -81,8 +80,13 @@
         Name:                    Allow-Backend-8001
 
 9) connect to vm
-        chmod 400 ~/Downloads/vpro-workshop_key.pem
-        ssh -i ~/Downloads/vpro-workshop_key.pem azureuser@168.62.40.157
+        
+
+        $key = "$env:USERPROFILE\Downloads\vpro-workshop_key.pem"
+icacls $key /inheritance:r
+icacls $key /grant:r "${env:USERNAME}:(R)"
+ssh -i "$key" azureuser@52.255.140.58
+
 
 
 10) install git
@@ -130,13 +134,13 @@ docker compose version
 14) clone repo here (github repo) (jenkins)
 
         cd ~
-        git clone https://github.com/toolsknowledge/ws-app.git
+        git clone https://github.com/seshadrijav24/multi-agent-devlopment.git
 
-        cd ~/ws-app
+        cd ~/multi-agent-devlopment
 
         ls
 
-        ~/ws-app
+        ~/multi-agent-devlopment
 
         nano .env
 
@@ -155,6 +159,6 @@ docker compose version
         docker compose ps
         curl http://localhost:8001/health
         curl -I http://localhost:8081
-        http://168.62.40.157:8081
+        http://52.255.140.58:8081
 
 
